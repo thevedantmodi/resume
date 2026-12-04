@@ -1,6 +1,7 @@
 % jpmc-swe.tex -- full-time role, July 2026 - present
 % Bullets follow Google's XYZ formula: accomplished [X], as measured by [Y], by doing [Z].
 % Y is left out only where no true number/proof exists.
+% Mistral (backend) order: versioning, diagnosis, hotfix, errors/logging, SEC spike, CVEs, ramp-up, reviews.
 % Chalk (FDE) order: SEC spike, diagnosis, hotfix, versioning, errors, ramp-up, reviews, CVEs.
 % (Hotfix moved above ramp-up: it is stronger evidence of learning unfamiliar systems with SMEs.)
 % (Previous by-impact order: hotfix, diagnosis, SEC spike, CVEs, error layer, versioning, reviews, ramp-up.) (Earlier version was chronological: Aug ramp-up/reviews -> Sep errors, diagnosis,
@@ -13,51 +14,77 @@
 {JPMorganChase}{New York, NY}
 \resumeItemListStart
 \vspace{0.5mm}
-\item[] {\small\emph{Cross-functional engineer (Python, React/TypeScript) partnering with product, quality assurance and design on an AI-powered investment banking platform that speeds up bankers' M\&A workflows, from advisory to financial modeling and project management.}}
+\item[] {\small\emph{Cross-functional engineer (Python, React/TypeScript) partnering with product, quality assurance and design on an AI-powered investment banking platform that speeds up bankers' M\&A workflows, from advisory to financial modeling and project management, deployed globally across AWS and regulated on-premises environments.}}
 \vspace{-0.5mm}
 
+% Pre-tighten (2026/mistral): \resumeItem{Stopped application deployments from waiting on AI model updates, with
+% 	\textbf{zero user-facing breakage} when requirements changed, by introducing versioning so
+% 	the new AI output format runs alongside the old one and the application falls back to the
+% 	old version instead of regressing features.}
+% Pre-tighten (2026/mistral): \resumeItem{Designed from scratch a failure model for document processing covering \textbf{7 failure
+% 	types} (unreadable, unrelated and oversized files, timeouts, system errors), by classifying errors by
+% 	pipeline stage into named reasons saved on each document and mapped to specific user messages,
+% 	separating retryable system errors from bad-input failures, with logs and internal health checks
+% 	engineers can diagnose from without exposing sensitive deal content.}
+\resumeItem{Designed from scratch a failure model for document processing covering \textbf{7 failure
+	types} (unreadable, unrelated and oversized files, timeouts, system errors), classifying errors
+	by pipeline stage into named reasons saved on each document and mapped to user messages,
+	separating retryable system errors from bad-input failures, plus logs and health checks
+	engineers can diagnose from without exposing sensitive deal content.}
+
+\resumeItem{Decoupled application releases from AI model updates with \textbf{zero user-facing
+	breakage}, by versioning the AI output format so new and old run side by side and the
+	application falls back to the old version instead of regressing features.}
+
+% Pre-tighten (2026/mistral): \resumeItem{Diagnosed why some uploaded documents were misread and, \textbf{within a day} of
+% 	finding it, shipped a clear message for users, by independently discovering that the AI model
+% 	skipped images inside them (a gap in the data science service), tracing it across two Python
+% 	backend services, the frontend, S3, Kubernetes (AWS EKS) and AWS Bedrock jobs, and sharing
+% 	the findings with data scientists, UX designers and quality assurance.}
+\resumeItem{Diagnosed why some uploaded documents were misread and shipped a clear user message
+	\textbf{within a day} of finding the cause (the AI model skipped images, a gap in the data
+	science service), by independently tracing it across two Python services, the frontend, S3, Kubernetes
+	(AWS EKS) and AWS Bedrock jobs and sharing findings with data scientists, designers and QA.}
+
+% Pre-tighten (2026/mistral): \resumeItem{Restored an admin user's missing deals, taking query results from
+% 	\textbf{200 to 3,000} the \textbf{same day} \textbf{three product owners} reported it, by tracing
+% 	the cause to an incorrect filter on a sister application's data, finding the right statuses
+% 	in its documentation and by asking its team, and releasing the fix through each test environment
+% 	to production with end-to-end tests and quality assurance sign-off.}
+\resumeItem{Restored an admin user's missing deals, taking results from \textbf{200 to 3,000}
+	the \textbf{same day three product owners} reported it, by tracing the cause to an incorrect
+	filter on a sister application's data, finding the right statuses in its documentation and by asking its team, and
+	releasing the fix through each test environment to production with end-to-end tests and QA sign-off.}
+
+% Pre-tighten (2026/mistral): \resumeItem{Led a research spike to bring public SEC merger filings into the application:
+% 	consulted data teams across the firm on sourcing, chose the simpler of two approaches (fewer
+% 	new services), planned storage and refreshes, and wrote a proposal (RFC) for the data science
+% 	team on teaching an AI model to read filings the way bankers do, guided by what bankers said
+% 	was most useful and projecting about \textbf{20\%} AI cost savings across \textbf{20,000+ filings}.}
 \resumeItem{Led a research spike to bring public SEC merger filings into the application:
-	consulted data teams across the firm on sourcing, chose the simpler of two approaches (fewer
-	new services), planned storage and refreshes, and wrote a proposal (RFC) for the data science
-	team on teaching an AI model to read filings the way bankers do, guided by what bankers said
-	was most useful and projecting about \textbf{20\%} AI cost savings across \textbf{20,000+ filings}.}
+	consulted data teams across the firm on sourcing, chose the simpler of two approaches (fewer new services),
+	planned storage and refreshes, and wrote an RFC for the data science team on teaching an AI model to read filings the
+	way bankers do, guided by banker feedback, projecting about \textbf{20\%} AI cost savings
+	across \textbf{20,000+ filings}.}
 
-\resumeItem{Diagnosed why some uploaded documents were misread and, \textbf{within a day} of
-	finding it, shipped a clear message for users, by independently discovering that the AI model
-	skipped images inside them (a gap in the data science service), tracing it across two Python
-	backend services, the frontend, S3, Kubernetes (AWS EKS) and AWS Bedrock jobs, and sharing
-	the findings with data scientists, UX designers and quality assurance.}
-
-\resumeItem{Restored an admin user's missing deals, taking query results from
-	\textbf{200 to 3,000} the \textbf{same day} \textbf{three product owners} reported it, by tracing
-	the cause to an incorrect filter on a sister application's data, finding the right statuses
-	in its documentation and by asking its team, and releasing the fix through each test environment
-	to production with end-to-end tests and quality assurance sign-off.}
-
-\resumeItem{Stopped application deployments from waiting on AI model updates, with
-	\textbf{zero user-facing breakage} when requirements changed, by introducing versioning so
-	the new AI output format runs alongside the old one and the application falls back to the
-	old version instead of regressing features.}
-
-\resumeItem{Turned generic system errors into plain-language, actionable guidance across
-	\textbf{7 failure types}, enabling a quicker, simpler experience for bankers who move fast
-	through the app, by writing messages with designers for each traced cause, a plain
-	fallback message for unexpected errors, and logs engineers can diagnose from without
-	exposing sensitive deal content.}
-
-\resumeItem{Ramped up on an unfamiliar codebase quickly, by using AI to explore it, taking
-	small starter tasks from senior engineers, and bringing rapid prototypes to peers for
-	early feedback.}
-
-\resumeItem{Kept production changes safe and AI-written code reviewable, by giving and
-	receiving pull request reviews (asking what changes do, flagging breaking changes) and
-	building an AI-assisted commit tool that applies the team's rules and links each change
-	to its ticket.}
-
+% Pre-tighten (2026/mistral): \resumeItem{Cleared security vulnerabilities (CVEs) in \textbf{40+ open-source packages} across
+% 	\textbf{three repositories}, meeting security mandates as confirmed by internal scans, by
+% 	upgrading dependencies and releasing the changes safely to production.}
 \resumeItem{Cleared security vulnerabilities (CVEs) in \textbf{40+ open-source packages} across
-	\textbf{three repositories}, meeting security mandates as confirmed by internal scans, by
-	upgrading dependencies and releasing the changes safely to production.}
+	\textbf{three repositories}, meeting security mandates confirmed by internal scans, by
+	upgrading dependencies and releasing safely to production.}
 
+% Cut for one page (2026/mistral): \resumeItem{Ramped up on an unfamiliar codebase quickly, by using AI to explore it, taking
+% 	small starter tasks from senior engineers, and bringing rapid prototypes to peers for
+% 	early feedback.}
+% 
+% 
+% Cut for one page (2026/mistral): \resumeItem{Kept production changes safe and AI-written code reviewable, by giving and
+% 	receiving pull request reviews (asking what changes do, flagging breaking changes) and
+% 	building an AI-assisted commit tool that applies the team's rules and links each change
+% 	to its ticket.}
+% 
+% 
 % Cut (weak evidence, restore only with an outcome): retries with backoff (3 attempts) and fallbacks.
 
 % Cut: "under entitlement (authZ) and data-residency controls" (not part of the root cause).
