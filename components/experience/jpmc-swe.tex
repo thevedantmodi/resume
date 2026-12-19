@@ -1,10 +1,10 @@
 % jpmc-swe.tex -- full-time role, July 2026 - present
 % Bullets follow Google's XYZ formula: accomplished [X], as measured by [Y], by doing [Z].
 % Y is left out only where no true number/proof exists.
-% Order: SEC spike, error layer, hotfix, diagnosis, ramp-up, reviews, CVEs, versioning.
-% (Hotfix moved above ramp-up: it is stronger evidence of learning unfamiliar systems with SMEs.)
-% (Previous by-impact order: hotfix, diagnosis, SEC spike, CVEs, error layer, versioning, reviews, ramp-up.) (Earlier version was chronological: Aug ramp-up/reviews -> Sep errors, diagnosis,
-% hotfix -> Oct versioning, spike -> Nov CVEs.)
+% Order: SEC spike, failure model, diagnosis, admin deals, versioning, ramp-up, reviews, CVEs.
+% Master version merged from the 2026/mistral and 2026/chalk tailorings. The failure model replaces the
+% earlier "plain-language errors" bullet (it covers the same 7 failure types with classification and logs).
+% Versioning uses the 2026/mistral wording. Diagnosis uses the shorter 2026/mistral wording.
 % Keep JPM-internal system names, data sources, regions and unreleased plans generic.
 % TODO(add only if true): CVE upgrade count/packages and how verified; idempotency (what it
 %   prevents); who reuses the error layer.
@@ -17,16 +17,21 @@
 \vspace{-0.5mm}
 
 \resumeItem{Led a research spike to bring public SEC merger filings into the application:
-	consulted data teams across the firm on sourcing, chose the simpler of two approaches (fewer
-	new services), planned storage and refreshes, and wrote a proposal (RFC) for the data science
-	team on teaching an AI model to read filings the way bankers do, guided by what bankers said
-	was most useful and projecting about \textbf{20\%} AI cost savings across \textbf{20,000+ filings}.}
+	consulted data teams across the firm on sourcing, chose the simpler of two approaches (fewer new services),
+	planned storage and refreshes, and wrote an RFC for the data science team on teaching an AI model to read filings the
+	way bankers do, guided by banker feedback, projecting about \textbf{20\%} AI cost savings
+	across \textbf{20,000+ filings}.}
 
-\resumeItem{Turned generic system errors into plain-language, actionable guidance across
-	\textbf{7 failure types}, enabling a quicker, simpler experience for bankers who move fast
-	through the app, by writing messages with designers for each traced cause, a plain
-	fallback message for unexpected errors, and logs engineers can diagnose from without
-	exposing sensitive deal content.}
+\resumeItem{Designed from scratch a failure model for document processing covering \textbf{7 failure
+	types} (unreadable, unrelated and oversized files, timeouts, system errors), classifying errors
+	by pipeline stage into named reasons saved on each document and mapped to user messages,
+	separating retryable system errors from bad-input failures, plus logs and health checks
+	engineers can diagnose from without exposing sensitive deal content.}
+
+\resumeItem{Diagnosed why some uploaded documents were misread and shipped a clear user message
+	\textbf{within a day} of finding the cause (the AI model skipped images, a gap in the data
+	science service), by independently tracing it across two Python services, the frontend, S3, Kubernetes
+	(AWS EKS) and AWS Bedrock jobs and sharing findings with data scientists, designers and QA.}
 
 \resumeItem{Restored an admin user's missing deals, taking query results from
 	\textbf{200 to 3,000} the \textbf{same day} \textbf{three product owners} reported it, by tracing
@@ -34,11 +39,9 @@
 	in its documentation and by asking its team, and releasing the fix through each test environment
 	to production with end-to-end tests and quality assurance sign-off.}
 
-\resumeItem{Diagnosed why some uploaded documents were misread and, \textbf{within a day} of
-	finding it, shipped a clear message for users, by independently discovering that the AI model
-	skipped images inside them (a gap in the data science service), tracing it across two Python
-	backend services, the frontend, S3, Kubernetes (AWS EKS) and AWS Bedrock jobs, and sharing
-	the findings with data scientists, UX designers and quality assurance.}
+\resumeItem{Decoupled application releases from AI model updates with \textbf{zero user-facing
+	breakage}, by versioning the AI output format so new and old run side by side and the
+	application falls back to the old version instead of regressing features.}
 
 \resumeItem{Ramped up on an unfamiliar codebase quickly, by using AI to explore it, taking
 	small starter tasks from senior engineers, and bringing rapid prototypes to peers for
@@ -52,11 +55,6 @@
 \resumeItem{Cleared security vulnerabilities (CVEs) in \textbf{40+ open-source packages} across
 	\textbf{three repositories}, meeting security mandates as confirmed by internal scans, by
 	upgrading dependencies and releasing the changes safely to production.}
-
-\resumeItem{Stopped application deployments from waiting on AI model updates, with
-	\textbf{zero user-facing breakage} when requirements changed, by introducing versioning so
-	the new AI output format runs alongside the old one and the application falls back to the
-	old version instead of regressing features.}
 
 % Cut (weak evidence, restore only with an outcome): retries with backoff (3 attempts) and fallbacks.
 
