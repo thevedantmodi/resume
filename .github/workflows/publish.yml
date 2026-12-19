@@ -28,27 +28,30 @@ jobs:
         with:
             root_file: resume.tex # Operates on root directory resume.tex, 
                           # make sure to have all .tex and .pdf the same name
+        # Creates the release and attaches the PDF with the gh CLI, which is preinstalled
+        # on GitHub runners. Replaces actions/create-release@v1 and
+        # actions/upload-release-asset@v1, which are unmaintained and deprecated.
+        # Values go through env vars rather than being inlined into the script.
       - name: Create GitHub Release 🌍
-        id: create-release
-        uses: actions/create-release@v1
         env:
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: ${{github.run_number}} # Change here, e.g. Release 1.0
-          release_name: Release ${{github.run_number}}
-          body: "Release spawned from `${{ github.ref_name }}`. ${{ github.event.head_commit.message }}"
-        # Places PDF into releases 
-      - name: Upload Release Asset
-        id: upload_release_asset
-        uses: actions/upload-release-asset@v1
-        env:
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{steps.create-release.outputs.upload_url}}
-          asset_path: ./resume.pdf
-          asset_name: resume-v${{github.run_number}}.pdf
-          asset_content_type: application/pdf
-        
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.run_number }}
+          TARGET: ${{ github.sha }}
+          REF_NAME: ${{ github.ref_name }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          # The asset name comes from the file name, so copy to the versioned name first
+          ASSET="resume-v${TAG}.pdf"
+          cp ./resume.pdf "$ASSET"
+          NOTES="Release spawned from \`${REF_NAME}\`. ${COMMIT_MSG}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Re-running a workflow reuses the same run number, so attach to the existing release
+            gh release upload "$TAG" "$ASSET" --clobber
+          else
+            gh release create "$TAG" "$ASSET" --target "$TARGET" --title "Release ${TAG}" --notes "$NOTES"
+          fi
+
         # Sets up GitHub Pages deployment workflow only if on the main branch
       - name: Place output for GitHub Pages
         if: github.ref == 'refs/heads/main'
